@@ -1,0 +1,41 @@
+seed: 42
+
+weights:
+  behavior: 0.34
+  geo: 0.28
+  temporal: 0.20
+  communication: 0.18
+  llm: 0.55
+
+thresholding:
+  min_flag_rate: 0.10
+  max_flag_rate: 0.20
+  default_quantile: 0.80
+  adaptive: true
+  hard_floor: 0.20
+
+orchestration:
+  auto_clear_cutoff: 0.08
+  llm_review_cutoff: 0.18
+  max_llm_candidates: 120
+  llm_candidate_frac: 0.08
+
+windows:
+  geo_max_hours_delta: 72
+  phishing_lookback_days: 60
+
+outputs:
+  out_dir: outputs
+
+observability:
+  enabled: true
+
+llm:
+  enabled: true
+  provider: openrouter
+  model: openai/gpt-4o-mini
+  temperature: 0.0
+  max_tokens: 2000
+  batch_size: 12
+  request_timeout_s: 25
+  max_retries: 1
